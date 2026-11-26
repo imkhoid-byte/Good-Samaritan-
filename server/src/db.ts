@@ -37,7 +37,7 @@ export interface PgDriver {
 export class ConfigError extends Error {}
 
 // True when running as a Netlify Function / AWS Lambda.
-const IS_SERVERLESS = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+export const IS_SERVERLESS = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
 
 function normalize(stmt: InStatement): { sql: string; args: InValue[] } {
   return typeof stmt === 'string' ? { sql: stmt, args: [] } : { sql: stmt.sql, args: stmt.args ?? [] };
@@ -158,7 +158,7 @@ export function getDb(): Db {
     // loaded when actually used, never inside a deployed function.
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const { createClient } = require('@libsql/client') as typeof import('@libsql/client');
-    _db = libsqlDb(createClient({ url: 'file:data/good_samaritan.db' }));
+    _db = libsqlDb(createClient({ url: process.env.SQLITE_URL || 'file:data/good_samaritan.db' }));
   }
   return _db;
 }

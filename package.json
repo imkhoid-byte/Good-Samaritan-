@@ -6,7 +6,9 @@
   "scripts": {
     "dev:server": "cd server && npm run dev",
     "dev:client": "cd client && npm run dev",
-    "build": "cd client && npm run build"
+    "build": "cd client && npm run build",
+    "test": "cd server && npm test",
+    "typecheck": "cd server && npm run typecheck && cd ../client && npm run typecheck"
   },
   "dependencies": {
     "@libsql/client": "^0.6.0",
@@ -31,5 +33,8 @@
     "@types/qrcode": "^1.5.5",
     "@types/uuid": "^9.0.8",
     "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
